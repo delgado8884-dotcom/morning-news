@@ -27,7 +27,7 @@ def collect(word, used):
         if not k or k in used:
             continue
         used.add(k)
-        press = re.sub(r'^https?://(www\.)?|/.*$', '', press) if '://' in press else press
+        press = re.sub(r'^https?://|^www\.|/$', '', re.sub(r'^https?://', '', press))
         when = parsedate_to_datetime(it.findtext('pubDate')).astimezone(KST)
         items.append(dict(title=title, press=press, when=when, link=it.findtext('link'), key=k))
     return sorted(items, key=lambda x: x['when'], reverse=True)[:PER_WORD]
